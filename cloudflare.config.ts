@@ -15,6 +15,11 @@ export default defineConfig({
 			// previous Cloudflare Pages deployment did.
 			notFoundHandling: "single-page-application",
 		},
+		domains: ["bithell.com", "www.bithell.com"],
+		// Declaring domains turns these two off by default. Keep them on so the
+		// workers.dev URL and branch Preview URLs carry on working.
+		workersDev: true,
+		previewUrls: true,
 		observability: {
 			enabled: true,
 		},
