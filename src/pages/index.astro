@@ -1,0 +1,94 @@
+---
+import Base from "../layouts/Base.astro";
+
+// The address is assembled in the browser so it never appears in the HTML
+// that scrapers read.
+const email = { user: "2014", domain: "bithell.com" };
+const buildYear = new Date().getFullYear();
+
+// The uptime monitor looks for this marker in the page source. Astro drops
+// HTML comments from templates, so it is emitted as raw HTML instead.
+const uptimeMarker = [
+	"<!--JBITHELL.COM FLEET UPTIME TRACKING-->",
+	"<!--7etdFqxE8hS26A23R52P5T9ktsQ2bU535Ftj3bJc384RQ748Mx-->",
+	"<!--END JBITHELL.COM FLEET UPTIME TRACKING-->",
+].join("\n");
+---
+
+<Base
+	title="Bithell - The Bithell Family's Official Website"
+	description="Bithell.com - The Bithell Family's Official Website"
+>
+	<header class="intro-header">
+		<div class="container">
+			<div class="intro-message">
+				<h1>Bithell.com</h1>
+				<h2>Welcome to the Bithell Family's Official Website</h2>
+			</div>
+		</div>
+	</header>
+
+	<main class="content-section-a">
+		<div class="container">
+			<h2 class="section-heading text-center">Contact Us</h2>
+			<div class="row">
+				<div class="col-lg-3">
+					<p class="lead">
+						The Bithell Family<br />Willesden Green<br />London, UK<br />NW10 1LG
+						<br /><br />
+						<a id="contact-email" data-user={email.user} data-domain={email.domain}></a>
+						<noscript>{email.user} [at] {email.domain}</noscript>
+					</p>
+				</div>
+				<div class="col-lg-9">
+					<iframe
+						class="map"
+						title="Map of Willesden Green, London"
+						loading="lazy"
+						referrerpolicy="no-referrer-when-downgrade"
+						src="https://maps.google.com/maps?q=Willesden+Green,London,United+Kingdom&output=embed"
+					></iframe>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<nav class="banner" aria-label="Family services">
+		<div class="container">
+			<ul class="banner-buttons">
+				<li>
+					<a href="https://mail.bithell.com" class="btn btn-default btn-lg">
+						<span class="network-name">Webmail Login</span>
+					</a>
+				</li>
+				<li>
+					<a href="https://family.bithell.com" class="btn btn-default btn-lg">
+						<span class="network-name">Bithell Family Area</span>
+					</a>
+				</li>
+			</ul>
+		</div>
+	</nav>
+
+	<footer>
+		<div class="container">
+			<p class="copyright text-center">
+				&copy;<span id="copyright-year">{buildYear}</span> James Bithell
+			</p>
+		</div>
+	</footer>
+
+	<script>
+		const link = document.querySelector<HTMLAnchorElement>("#contact-email");
+		if (link) {
+			const address = `${link.dataset.user}@${link.dataset.domain}`;
+			link.href = `mailto:${address}`;
+			link.textContent = address;
+		}
+
+		const year = document.querySelector("#copyright-year");
+		if (year) year.textContent = String(new Date().getFullYear());
+	</script>
+
+	<Fragment set:html={uptimeMarker} />
+</Base>

@@ -1,0 +1,150 @@
+html,
+body {
+	width: 100%;
+	height: 100%;
+}
+
+body {
+	--bs-body-font-family: "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--bs-body-font-weight: 700;
+	--bs-body-color: #333;
+	--bs-link-color-rgb: 51, 122, 183;
+	--bs-link-hover-color-rgb: 35, 82, 124;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-weight: 700;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover,
+a:focus {
+	text-decoration: underline;
+}
+
+.lead {
+	font-size: 18px;
+	font-weight: 400;
+	line-height: 1.4;
+}
+
+.intro-header {
+	padding-top: 50px;
+	padding-bottom: 50px;
+	text-align: center;
+	color: #f8f8f8;
+	background: url(/images/intro-bg.jpg) no-repeat center center;
+	background-size: cover;
+}
+
+.intro-message {
+	position: relative;
+	padding-top: 20%;
+	padding-bottom: 20%;
+}
+
+.intro-message > h1 {
+	margin: 0;
+	text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.6);
+	font-size: 70px;
+}
+
+.intro-message > h2 {
+	margin: 20px 0 10px;
+	text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.6);
+	font-size: 24px;
+}
+
+@media (max-width: 767px) {
+	.intro-message {
+		padding-bottom: 15%;
+	}
+
+	.intro-message > h1 {
+		font-size: 42px;
+	}
+}
+
+.network-name {
+	text-transform: uppercase;
+	font-size: 14px;
+	font-weight: 400;
+	letter-spacing: 2px;
+}
+
+.content-section-a {
+	padding: 50px 0;
+	background-color: #f8f8f8;
+}
+
+.section-heading {
+	margin: 20px 0 30px;
+	font-size: 30px;
+}
+
+.map {
+	display: block;
+	width: 100%;
+	height: 150px;
+	border: 0;
+}
+
+.banner {
+	padding: 100px 0;
+	color: #f8f8f8;
+	background: url(/images/landscape-bg.jpg) no-repeat center center;
+	background-size: cover;
+}
+
+.banner-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 20px 14px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+@media (max-width: 767px) {
+	.banner-buttons {
+		flex-direction: column;
+		align-items: center;
+	}
+}
+
+.btn-default {
+	--bs-btn-color: #333;
+	--bs-btn-bg: #fff;
+	--bs-btn-border-color: #ccc;
+	--bs-btn-hover-color: #333;
+	--bs-btn-hover-bg: #e6e6e6;
+	--bs-btn-hover-border-color: #adadad;
+	--bs-btn-active-color: #333;
+	--bs-btn-active-bg: #d4d4d4;
+	--bs-btn-active-border-color: #8c8c8c;
+	--bs-btn-focus-shadow-rgb: 140, 140, 140;
+}
+
+.btn-default:hover,
+.btn-default:focus {
+	text-decoration: none;
+}
+
+footer {
+	padding: 50px 0;
+	background-color: #f8f8f8;
+}
+
+.copyright {
+	margin: 15px 0 0;
+	font-size: 14px;
+}
