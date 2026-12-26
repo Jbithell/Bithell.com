@@ -56,10 +56,6 @@ The build image's default Node.js version is new enough for Astro, so no version
 
 ### Custom domains
 
-Custom domains are declared in `cloudflare.config.ts` and applied on each production deploy:
+`bithell.com` and `www.bithell.com` are declared as `domains` in `cloudflare.config.ts` and applied on each production deploy.
 
-```ts
-domains: ["bithell.com", "www.bithell.com"],
-```
-
-Cloudflare cannot attach a custom domain to a hostname that already has a CNAME record, so delete the old record before adding the hostname here.
+Cloudflare cannot attach a custom domain to a hostname that already has a CNAME record, so delete the old record before adding a new hostname there.
